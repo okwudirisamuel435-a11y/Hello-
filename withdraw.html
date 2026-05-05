@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Withdraw Money - Earnify</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar h1 {
+      font-size: 1.8em;
+      font-weight: 600;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .navbar-links a:hover {
+      opacity: 0.8;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px solid white;
+      cursor: pointer;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      margin-bottom: 30px;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+
+    .card-header h2 {
+      font-size: 1.8em;
+      margin-bottom: 10px;
+    }
+
+    .card-body {
+      padding: 40px;
+    }
+
+    /* Balance Section */
+    .balance-section {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 12px;
+      margin-bottom: 30px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .balance-item {
+      text-align: center;
+    }
+
+    .balance-label {
+      color: #666;
+      font-size: 0.9em;
+      margin-bottom: 8px;
+    }
+
+    .balance-value {
+      color: #667eea;
+      font-size: 2em;
+      font-weight: bold;
+    }
+
+    /* Withdrawal Form */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #667eea;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .form-group input,
+    .form-group select {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1em;
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .info-box {
+      background: #e7f3ff;
+      border-left: 4px solid #0066cc;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      color: #0066cc;
+      font-size: 0.95em;
+    }
+
+    .error-box {
+      background: #f8d7da;
+      border-left: 4px solid #dc3545;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      color: #721c24;
+      display: none;
+    }
+
+    .success-box {
+      background: #d4edda;
+      border-left: 4px solid #28a745;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      color: #155724;
+      display: none;
+    }
+
+    .bank-info-display {
+      background: #f0f0f0;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #667eea;
+    }
+
+    .bank-info-display.not-linked {
+      background: #fff3cd;
+      border-left-color: #ffc107;
+      color: #856404;
+    }
+
+    .bank-detail {
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    .bank-detail strong {
+      color: #667eea;
+    }
+
+    /* Buttons */
+    .button-group {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 14px 25px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    /* Transaction History */
+    .history-section {
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 2px solid #e0e0e0;
+    }
+
+    .section-title {
+      color: #667eea;
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .transaction-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .transaction-table thead {
+      background: #f8f9fa;
+    }
+
+    .transaction-table th {
+      padding: 12px;
+      text-align: left;
+      color: #667eea;
+      font-weight: 600;
+      border-bottom: 2px solid #ddd;
+    }
+
+    .transaction-table td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      color: #333;
+    }
+
+    .transaction-table tr:hover {
+      background: #f8f9fa;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85em;
+      font-weight: 600;
+    }
+
+    .status-pending {
+      background: #fff3cd;
+      color: #856404;
+    }
+
+    .status-completed {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .status-failed {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: #999;
+    }
+
+    .empty-state-icon {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .balance-section {
+        grid-template-columns: 1fr;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .button-group {
+        flex-direction: column;
+      }
+
+      .container {
+        margin: 20px auto;
+        padding: 10px;
+      }
+
+      .transaction-table {
+        font-size: 0.9em;
+      }
+
+      .transaction-table th,
+      .transaction-table td {
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>Earnify</h1>
+    <div class="navbar-links">
+      <a href="dashboard.html">Dashboard</a>
+      <button class="back-btn" onclick="window.location='dashboard.html'">Back</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="card">
+      <div class="card-header">
+        <h2>Withdraw Money</h2>
+        <p>Transfer funds to your linked bank account</p>
+      </div>
+
+      <div class="card-body">
+        <!-- Balance Section -->
+        <div class="balance-section">
+          <div class="balance-item">
+            <div class="balance-label">Available Balance</div>
+            <div class="balance-value">₦<span id="availableBalance">0</span></div>
+          </div>
+          <div class="balance-item">
+            <div class="balance-label">Withdrawal Fee</div>
+            <div class="balance-value" style="color: #e74c3c;">₦<span id="feeAmount">50</span></div>
+          </div>
+        </div>
+
+        <!-- Alerts -->
+        <div class="error-box" id="errorBox"></div>
+        <div class="success-box" id="successBox"></div>
+
+        <!-- Bank Account Info -->
+        <div class="info-box" id="bankInfoBox" style="display: none;">
+          <strong>💳 Linked Bank Account:</strong><br>
+          <span id="linkedBankInfo"></span>
+        </div>
+
+        <div class="bank-info-display not-linked" id="noBankBox" style="display: none;">
+          <strong>⚠️ No Bank Account Linked</strong><br>
+          You need to link a bank account before you can withdraw. <a href="profile.html" style="color: inherit; font-weight: 600;">Go to Profile</a>
+        </div>
+
+        <!-- Withdrawal Form -->
+        <form onsubmit="withdraw(event)">
+          <div class="form-group">
+            <label for="amount">Withdrawal Amount (USD)</label>
+            <input 
+              type="number" 
+              id="amount" 
+              placeholder="Enter amount to withdraw" 
+              min="1" 
+              required
+            >
+
+          <div class="form-group">
+            <label for="withdrawReason">Reason for Withdrawal</label>
+            <select id="withdrawReason" required>
+              <option value="">Select a reason</option>
+              <option value="personal">Personal Use</option>
+              <option value="payment">Payment to Others</option>
+              <option value="savings">Savings</option>
+              <option value="investment">Investment</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="withdrawNote">Additional Notes (Optional)</label>
+            <input 
+              type="text" 
+              id="withdrawNote" 
+              placeholder="Add any notes about this withdrawal"
+              maxlength="100"
+            >
+          </div>
+
+          <!-- Summary -->
+          <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 25px;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px;">
+              <div>
+                <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">Amount</div>
+                <div style="color: #333; font-size: 1.3em; font-weight: 600;">₦<span id="summaryAmount">0</span></div>
+              </div>
+              <div>
+                <div style="color: #666; font-size: 0.9em; margin-bottom: 5px;">Processing Fee</div>
+                <div style="color: #e74c3c; font-size: 1.3em; font-weight: 600;">₦<span id="summaryFee">50</span></div>
+              </div>
+            </div>
+            <div style="border-top: 1px solid #ddd; padding-top: 15px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="color: #667eea; font-weight: 600;">Total Deduction</div>
+                <div style="color: #667eea; font-size: 1.5em; font-weight: bold;">₦<span id="summaryTotal">50</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="button-group">
+            <button type="submit" class="btn btn-primary" id="withdrawBtn">Process Withdrawal</button>
+            <button type="button" class="btn btn-secondary" onclick="window.location='dashboard.html'">Cancel</button>
+          </div>
+        </form>
+
+        <!-- Important Info -->
+        <div class="info-box" style="margin-top: 30px;">
+          <strong>ℹ️ Important:</strong><br>
+          • Withdrawals are processed within 24-48 hours<br>
+          • A ₦50 processing fee applies to all withdrawals<br>
+          • Ensure your bank account details are verified<br>
+          • You can track your withdrawal status on this page
+        </div>
+
+        <!-- Transaction History -->
+        <div class="history-section">
+          <h3 class="section-title">Recent Withdrawal History</h3>
+          <div id="historyContainer">
+            <table class="transaction-table">
+              <thead>
+                <tr>
+                  <th>Date & Time</th>
+                  <th>Amount</th>
+                  <th>Fee</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="historyBody">
+                <tr>
+                  <td colspan="4" style="text-align: center; padding: 30px; color: #999;">
+                    No withdrawals yet. Your first withdrawal will appear here.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Load page on page load
+    window.addEventListener('load', function() {
+      let user = localStorage.getItem('user');
+      if (!user) {
+        window.location = 'login.html';
+        return;
+      }
+
+      loadWithdrawPage();
+      loadWithdrawalHistory();
+    });
+
+    function loadWithdrawPage() {
+      let user = localStorage.getItem('user');
+      let balance = Number(localStorage.getItem('balance_' + user) || 0);
+      let linkedBank = localStorage.getItem(user + '_bank');
+
+      document.getElementById('availableBalance').innerText = balance.toLocaleString();
+
+      // Check if bank account is linked
+      if (!linkedBank) {
+        document.getElementById('noBankBox').style.display = 'block';
+        document.getElementById('bankInfoBox').style.display = 'none';
+        document.getElementById('withdrawBtn').disabled = true;
+      } else {
+        document.getElementById('noBankBox').style.display = 'none';
+        document.getElementById('bankInfoBox').style.display = 'block';
+        document.getElementById('withdrawBtn').disabled = false;
+        
+        let accountNumber = localStorage.getItem(user + '_accountNumber');
+        let accountHolder = localStorage.getItem(user + '_accountHolder');
+        document.getElementById('linkedBankInfo').innerHTML = `${linkedBank}<br>Account: ${accountNumber}<br>Name: ${accountHolder}`;
+      }
+    }
+
+    function processWithdrawal(event) {
+      event.preventDefault();
+
+      let user = localStorage.getItem('user');
+      let balance = Number(localStorage.getItem('balance_' + user) || 0);
+      let amount = Number(document.getElementById('withdrawAmount').value);
+      let fee = 100;
+      let reason = document.getElementById('withdrawReason').value;
+      let note = document.getElementById('withdrawNote').value;
+
+      let errorBox = document.getElementById('errorBox');
+      let successBox = document.getElementById('successBox');
+
+      // Validation
+      if (amount < 2000) {
+        errorBox.style.display = 'block';
+        errorBox.innerHTML = '❌ Minimum withdrawal amount is ₦2000';
+        return;
+      }
+
+      if (amount + fee > balance) {
+        errorBox.style.display = 'block';
+        errorBox.innerHTML = `❌ Insufficient balance. You have ₦${balance.toLocaleString()}, but need ₦${(amount + fee).toLocaleString()} (including ₦${fee} fee)`;
+        return;
+      }
+
+      // Process withdrawal
+      let newBalance = balance - amount - fee;
+      localStorage.setItem('balance_' + user, newBalance);
+
+      // Save transaction history
+      let withdrawalHistory = JSON.parse(localStorage.getItem(user + '_withdrawalHistory') || '[]');
+      withdrawalHistory.push({
+        amount: amount,
+        fee: fee,
+        total: amount + fee,
+        reason: reason,
+        note: note,
+        timestamp: new Date().toISOString(),
+        status: 'pending'
+      });
+      localStorage.setItem(user + '_withdrawalHistory', JSON.stringify(withdrawalHistory));
+
+      // Show success message
+      errorBox.style.display = 'none';
+      successBox.style.display = 'block';
+      successBox.innerHTML = `✓ <strong>Withdrawal Successful!</strong><br>Amount: ₦${amount.toLocaleString()}<br>Fee: ₦${fee}<br>Your withdrawal is being processed and should arrive within 24-48 hours.`;
+
+      // Refresh balance and history
+      loadWithdrawPage();
+      loadWithdrawalHistory();
+
+      // Reset form
+      document.getElementById('withdrawAmount').value = '';
+      document.getElementById('withdrawReason').value = '';
+      document.getElementById('withdrawNote').value = '';
+      updateSummary();
+
+      // Scroll to success message
+      setTimeout(() => {
+        document.getElementById('successBox').scrollIntoView({ behavior: 'smooth' });
+      }, 300);
+    }
+
+    function updateSummary() {
+      let amount = Number(document.getElementById('withdrawAmount').value || 0);
+      let fee = 50;
+      let total = amount + fee;
+
+      document.getElementById('summaryAmount').innerText = amount.toLocaleString();
+      document.getElementById('summaryFee').innerText = fee;
+      document.getElementById('summaryTotal').innerText = total.toLocaleString();
+    }
+
+    // Update summary when amount changes
+    document.getElementById('withdrawAmount').addEventListener('input', updateSummary);
+
+    function loadWithdrawalHistory() {
+      let user = localStorage.getItem('user');
+      let history = JSON.parse(localStorage.getItem(user + '_withdrawalHistory') || '[]');
+      let historyBody = document.getElementById('historyBody');
+
+      if (history.length === 0) {
+        historyBody.innerHTML = '<tr><td colspan="4" style="text-align: center; padding: 30px; color: #999;">No withdrawals yet. Your first withdrawal will appear here.</td></tr>';
+        return;
+      }
+
+      historyBody.innerHTML = history.reverse().map(tx => {
+        let date = new Date(tx.timestamp).toLocaleString();
+        let statusClass = tx.status === 'pending' ? 'status-pending' : tx.status === 'completed' ? 'status-completed' : 'status-failed';
+        let statusText = tx.status.charAt(0).toUpperCase() + tx.status.slice(1);
+
+        return `
+          <tr>
+            <td>${date}</td>
+            <td>₦${tx.amount.toLocaleString()}</td>
+            <td>₦${tx.fee}</td>
+            <td><span class="status-badge ${statusClass}">${statusText}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+  </script>
+</body>
+</html>

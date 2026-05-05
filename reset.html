@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Reset Password - Earnify</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-banner">
+      <h1>Reset Password</h1>
+      <p>Enter your new password</p>
+    </div>
+    <div class="login-body">
+      <div id="messageBox" class="message-box"></div>
+      <div class="form-group">
+        <label for="newPassword">New Password</label>
+        <input type="password" id="newPassword" placeholder="Enter new password" required>
+      </div>
+      <div class="login-actions">
+        <button class="btn-primary" onclick="resetPassword(event)">Reset Password</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

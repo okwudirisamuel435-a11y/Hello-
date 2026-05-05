@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: #111827; margin: 0; }
+    .container { max-width: 1200px; margin: 36px auto; padding: 0 20px; }
+    h1, h2, h3 { color: #1f2937; }
+    section { background: white; border-radius: 22px; padding: 24px; box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08); margin-bottom: 24px; }
+    form label { display: block; margin: 14px 0 6px; color: #374151; font-weight: 700; }
+    form input { width: 100%; padding: 14px 16px; border-radius: 16px; border: 1px solid #d1d5db; }
+    button { cursor: pointer; border: none; border-radius: 14px; padding: 12px 18px; font-weight: 700; }
+    .btn-primary { background: #4338ca; color: white; }
+    .btn-secondary { background: #e5e7eb; color: #1f2937; }
+    .status { margin-top: 14px; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; }
+    th, td { padding: 14px 12px; border-bottom: 1px solid #e5e7eb; text-align: left; }
+    th { background: #f3f4f6; color: #111827; }
+    .small { font-size: 0.95rem; color: #4b5563; }
+    .actions button { margin-right: 8px; }
+    .log-item { padding: 12px 14px; border-radius: 16px; background: #f8fafc; margin-bottom: 10px; }
+    .toggle-row { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-top: 16px; }
+    .toggle-row label { display: flex; align-items: center; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+
+    <section id="admin-login-section">
+      <h2>Admin Login</h2>
+      <form id="admin-login-form">
+        <label>Username</label>
+        <input type="text" id="admin-username" required />
+        <label>Password</label>
+        <input type="password" id="admin-password" required />
+        <button class="btn-primary" type="submit">Login</button>
+      </form>
+      <div id="admin-login-message" class="status"></div>
+    </section>
+
+    <section id="admin-dashboard" style="display:none;">
+      <button id="admin-logout" class="btn-secondary">Logout</button>
+
+      <h2>System Metrics</h2>
+      <div id="admin-stats"></div>
+
+      <div>
+        <h3>Website Settings</h3>
+        <div class="toggle-row">
+          <label><input type="checkbox" id="allowRegistrations" /> Allow new registrations</label>
+          <label><input type="checkbox" id="maintenanceMode" /> Maintenance mode</label>
+        </div>
+        <button id="save-settings" class="btn-primary">Apply changes</button>
+        <div id="settings-message" class="status"></div>
+      </div>
+
+      <h2>Registered Users</h2>
+      <table id="admin-users-table">
+        <thead>
+          <tr><th>Username</th><th>Email</th><th>Phone</th><th>Balance</th><th>Sign-ins</th><th>Last Login</th><th>Blocked</th><th>Actions</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>Transaction History</h2>
+      <table id="admin-transactions-table">
+        <thead>
+          <tr><th>User ID</th><th>Type</th><th>Amount</th><th>Date</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+      <h2>Activity Log</h2>
+      <div id="admin-activity-log"></div>
+    </section>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById('admin-login-form');
+    const loginMessage = document.getElementById('admin-login-message');
+    const adminDashboard = document.getElementById('admin-dashboard');
+    const adminLoginSection = document.getElementById('admin-login-section');
+    const statsContainer = document.getElementById('admin-stats');
+    const usersTableBody = document.querySelector('#admin-users-table tbody');
+    const transactionsTableBody = document.querySelector('#admin-transactions-table tbody');
+    const activityLog = document.getElementById('admin-activity-log');
+    const logoutButton = document.getElementById('admin-logout');
+    const allowRegistrationsCheckbox = document.getElementById('allowRegistrations');
+    const maintenanceModeCheckbox = document.getElementById('maintenanceMode');
+    const saveSettingsButton = document.getElementById('save-settings');
+    const settingsMessage = document.getElementById('settings-message');
+
+    let adminToken = null;
+
+    const setMessage = (element, message, error) => {
+      element.textContent = message;
+      element.style.color = error ? 'red' : 'green';
+    };
+
+    const renderStats = (stats) => {
+      statsContainer.innerHTML = `
+        <p>Total users: ${stats.totalUsers}</p>
+        <p>Total transactions: ${stats.totalTransactions}</p>
+        <p>Total deposited: $${stats.totalDeposits.toFixed(2)}</p>
+        <p>Total withdrawn: $${stats.totalWithdrawals.toFixed(2)}</p>
+        <p>Pending registrations: ${stats.pendingRegistrations}</p>
+        <p>Blocked accounts: ${stats.blockedUsers}</p>
+        <p>Total sign-ins: ${stats.totalSignIns}</p>
+      `;
+      if (stats.websiteSettings) {
+        allowRegistrationsCheckbox.checked = stats.websiteSettings.allowRegistrations;
+        maintenanceModeCheckbox.checked = stats.websiteSettings.maintenanceMode;
+      }
+    };
+
+    const renderUsers = (users) => {
+      usersTableBody.innerHTML = users.map(user => `
+        <tr>
+          <td>${user.username}</td>
+          <td>${user.email || '-'}</td>
+          <td>${user.phone || '-'}</td>
+          <td>$${Number(user.balance).toFixed(2)}</td>
+          <td>${user.signInCount}</td>
+          <td>${user.lastLogin ? new Date(user.lastLogin).toLocaleString() : '-'}</td>
+          <td>${user.blocked ? 'Yes' : 'No'}</td>
+          <td class="actions">
+            <button class="btn-secondary" onclick="toggleUser('${user.id}', ${user.blocked})">${user.blocked ? 'Unblock' : 'Block'}</button>
+            <button class="btn-secondary" onclick="deleteUser('${user.id}')">Delete</button>
+          </td>
+        </tr>
+      `).join('');
+    };
+
+    const renderTransactions = (transactions) => {
+      transactionsTableBody.innerHTML = transactions.map(tx => `
+        <tr>
+          <td>${tx.userId}</td>
+          <td>${tx.type}</td>
+          <td>$${tx.amount.toFixed(2)}</td>
+          <td>${new Date(tx.date).toLocaleString()}</td>
+        </tr>
+      `).join('');
+    };
+
+    const renderActivityLog = (logs) => {
+      activityLog.innerHTML = logs.slice().reverse().map(item => `
+        <div class="log-item">
+          <div><strong>${item.action}</strong> — ${item.details}</div>
+          <div class="small">User: ${item.userId || 'system'} · ${new Date(item.timestamp).toLocaleString()}</div>
+        </div>
+      `).join('');
+    };
+
+    window.toggleUser = async (userId, currentlyBlocked) => {
+      try {
+        const response = await fetch(`/api/admin/users/${userId}/${currentlyBlocked ? 'unblock' : 'block'}`, {
+          method: 'POST',
+          headers: { Authorization: adminToken }
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Action failed');
+        fetchAdminData();
+      } catch (error) {
+        setMessage(loginMessage, error.message, true);
+      }
+    };
+
+    window.deleteUser = async (userId) => {
+      if (!confirm('Delete this user permanently?')) return;
+      try {
+        const response = await fetch(`/api/admin/users/${userId}`, {
+          method: 'DELETE',
+          headers: { Authorization: adminToken }
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Delete failed');
+        fetchAdminData();
+      } catch (error) {
+        setMessage(loginMessage, error.message, true);
+      }
+    };
+
+    const updateSettings = async () => {
+      try {
+        const response = await fetch('/api/admin/settings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Authorization: adminToken },
+          body: JSON.stringify({
+            allowRegistrations: allowRegistrationsCheckbox.checked,
+            maintenanceMode: maintenanceModeCheckbox.checked
+          })
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.message || 'Unable to save settings');
+        setMessage(settingsMessage, 'Settings updated.', false);
+        fetchAdminData();
+      } catch (error) {
+        setMessage(settingsMessage, error.message, true);
+      }
+    };
+
+    const fetchAdminData = async () => {
+      try {
+        const [statsRes, usersRes, txRes, activityRes] = await Promise.all([
+          fetch('/api/admin/stats', { headers: { Authorization: adminToken } }),
+          fetch('/api/admin/users', { headers: { Authorization: adminToken } }),
+          fetch('/api/admin/transactions', { headers: { Authorization: adminToken } }),
+          fetch('/api/admin/activity', { headers: { Authorization: adminToken } })
+        ]);
+        if (!statsRes.ok || !usersRes.ok || !txRes.ok || !activityRes.ok) {
+          throw new Error('Unable to load admin data');
+        }
+        const stats = await statsRes.json();
+        const users = await usersRes.json();
+        const transactions = await txRes.json();
+        const activity = await activityRes.json();
+        renderStats(stats);
+        renderUsers(users);
+        renderTransactions(transactions);
+        renderActivityLog(activity);
+      } catch (error) {
+        setMessage(loginMessage, error.message, true);
+      }
+    };
+
+    loginForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      setMessage(loginMessage, 'Signing in...', false);
+      const username = document.getElementById('admin-username').value.trim();
+      const password = document.getElementById('admin-password').value;
+
+      try {
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username, password })
+        });
+        const data = await response.json();
+        if (!response.ok) {
+          throw new Error(data.message || 'Login failed');
+        }
+        adminToken = data.token;
+        adminLoginSection.style.display = 'none';
+        adminDashboard.style.display = 'block';
+        setMessage(loginMessage, 'Logged in successfully', false);
+        fetchAdminData();
+      } catch (error) {
+        setMessage(loginMessage, error.message, true);
+      }
+    });
+
+    logoutButton.addEventListener('click', () => {
+      adminToken = null;
+      adminLoginSection.style.display = 'block';
+      adminDashboard.style.display = 'none';
+      setMessage(loginMessage, 'Logged out', false);
+    });
+
+    saveSettingsButton.addEventListener('click', updateSettings);
+  </script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register with Email - Earnify</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #eef2ff 0%, #fdf4ff 100%); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; color: #1f2937; }
+    .register-shell { width: 100%; max-width: 520px; background: white; border-radius: 28px; box-shadow: 0 25px 70px rgba(15, 23, 42, 0.12); overflow: hidden; }
+    .register-hero { background: linear-gradient(135deg, #6d28d9 0%, #4338ca 100%); color: white; padding: 34px 30px; text-align: center; }
+    .register-hero h1 { font-size: 2.1rem; margin-bottom: 8px; }
+    .register-hero p { font-size: 0.95rem; opacity: 0.95; line-height: 1.8; }
+    .register-body { padding: 34px 30px 38px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; margin-bottom: 10px; font-weight: 600; color: #374151; font-size: 0.95rem; }
+    .form-group input { width: 100%; padding: 14px 16px; border-radius: 16px; border: 2px solid #e5e7eb; background: #f8fafc; font-size: 1rem; transition: border-color 0.25s ease, box-shadow 0.25s ease; }
+    .form-group input:focus { outline: none; border-color: #7c3aed; box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.1); background: white; }
+    .button-group { display: grid; gap: 16px; margin-top: 10px; }
+    .btn-primary, .btn-secondary { border: none; border-radius: 16px; padding: 14px 18px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .btn-primary { background: linear-gradient(135deg, #7c3aed 0%, #4338ca 100%); color: white; }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(124, 58, 237, 0.2); }
+    .btn-secondary { background: #f3f4f6; color: #4338ca; }
+    .btn-secondary:hover { background: #e5e7eb; }
+    .hint-text { margin-top: 12px; color: #6b7280; font-size: 0.95rem; line-height: 1.75; }
+    .link-row { margin-top: 20px; text-align: center; color: #6b7280; font-size: 0.95rem; }
+    .link-row a { color: #4f46e5; text-decoration: none; font-weight: 700; }
+    .link-row a:hover { text-decoration: underline; }
+    @media (max-width: 520px) { .register-shell { border-radius: 22px; } .register-body { padding: 28px 24px 30px; } }
+  </style>
+</head>
+<body>
+  <div class="register-shell">
+    <div class="register-hero">
+      <h1>Register with Email</h1>
+      <p>Enter your details and receive a verification code by email.</p>
+    </div>
+
+    <div class="register-body">
+      <div id="messageBox" class="message-box"></div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input type="text" id="username" placeholder="Enter username" required />
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter email" required />
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Create a password" required />
+      </div>
+
+      <div class="form-group">
+        <label for="verificationCode">Verification Code</label>
+        <input type="text" id="verificationCode" placeholder="Enter code from email" />
+      </div>
+
+      <div class="button-group">
+        <button class="btn-primary" onclick="sendEmailVerification(event)">Send Email Code</button>
+        <button class="btn-secondary" onclick="completeEmailRegistration(event)">Complete Registration</button>
+      </div>
+
+      <p class="hint-text">If your email is invalid, the server will tell you. Use a valid Gmail or other email address.</p>
+
+      <div class="link-row">
+        <a href="register.html">Back to registration choice</a> · <a href="login.html">Login instead</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

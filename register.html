@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register - Earnify</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #fdf4ff 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: #1f2937;
+    }
+
+    .register-shell {
+      width: 100%;
+      max-width: 520px;
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 25px 70px rgba(15, 23, 42, 0.12);
+      overflow: hidden;
+    }
+
+    .register-hero {
+      background: linear-gradient(135deg, #6d28d9 0%, #4338ca 100%);
+      color: white;
+      padding: 34px 30px;
+      text-align: center;
+    }
+
+    .register-hero h1 {
+      font-size: 2.1rem;
+      margin-bottom: 10px;
+    }
+
+    .register-hero p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      line-height: 1.8;
+    }
+
+    .register-body {
+      padding: 34px 30px 38px;
+    }
+
+    .button-group {
+      display: grid;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      border: none;
+      border-radius: 16px;
+      padding: 16px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed 0%, #4338ca 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(124, 58, 237, 0.2);
+    }
+
+    .btn-secondary {
+      background: #f3f4f6;
+      color: #4338ca;
+    }
+
+    .btn-secondary:hover {
+      background: #e5e7eb;
+    }
+
+    .hint-text {
+      margin-top: 18px;
+      color: #6b7280;
+      font-size: 0.95rem;
+      line-height: 1.75;
+      text-align: center;
+    }
+
+    .link-row {
+      margin-top: 24px;
+      text-align: center;
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    .link-row a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    @media (max-width: 520px) {
+      .register-shell {
+        border-radius: 22px;
+      }
+
+      .register-body {
+        padding: 28px 24px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="register-shell">
+    <div class="register-hero">
+      <h1>Create your Earnify account</h1>
+      <p>Choose how you want to register today.</p>
+    </div>
+
+    <div class="register-body">
+      <div class="button-group">
+        <button class="btn-primary" onclick="window.location='register-email.html'">Register with Email</button>
+        <button class="btn-secondary" onclick="window.location='register-phone.html'">Register with Phone</button>
+      </div>
+
+      <p class="hint-text">Email registration sends a verification code to your email. Phone registration sends the code to your African number.</p>
+
+      <div class="link-row">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

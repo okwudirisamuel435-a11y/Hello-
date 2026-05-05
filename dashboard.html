@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard - Earnify</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar h1 {
+      font-size: 1.8em;
+      font-weight: 600;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .navbar-links a:hover {
+      opacity: 0.8;
+    }
+
+    .logout-btn {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px solid white;
+      cursor: pointer;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .logout-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .dashboard-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .welcome-section {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .welcome-section h2 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 2em;
+    }
+
+    .welcome-section p {
+      color: #666;
+      font-size: 1.1em;
+    }
+
+    .balance-card {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 40px;
+      border-radius: 15px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+      text-align: center;
+    }
+
+    .balance-card .label {
+      font-size: 0.9em;
+      opacity: 0.9;
+      margin-bottom: 10px;
+    }
+
+    .balance-card .amount {
+      font-size: 3em;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .action-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .action-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+
+    .action-card .icon {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+    }
+
+    .action-card h3 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 1.3em;
+    }
+
+    .action-card p {
+      color: #666;
+      font-size: 0.95em;
+      margin-bottom: 15px;
+    }
+
+    .action-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s;
+      width: 100%;
+    }
+
+    .action-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .section {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      margin-bottom: 30px;
+    }
+
+    .section h3 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.4em;
+    }
+
+    .tasks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .task-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      border: 2px solid transparent;
+      transition: all 0.3s;
+    }
+
+    .task-card:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+    }
+
+    .task-card .icon {
+      font-size: 2em;
+      margin-bottom: 10px;
+    }
+
+    .task-card h4 {
+      color: #667eea;
+      margin-bottom: 5px;
+    }
+
+    .task-card p {
+      color: #666;
+      margin-bottom: 15px;
+    }
+
+    .task-card button {
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .task-card button:hover {
+      background: #5a67d8;
+    }
+
+    .task-card button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+
+    .upgrade-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .upgrade-card {
+      background: white;
+      border: 2px solid #e2e8f0;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .upgrade-card:hover {
+      border-color: #667eea;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.1);
+    }
+
+    .upgrade-card h4 {
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 1.2em;
+    }
+
+    .upgrade-card p {
+      color: #333;
+      font-weight: bold;
+      font-size: 1.1em;
+      margin-bottom: 15px;
+    }
+
+    .upgrade-card ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 20px;
+    }
+
+    .upgrade-card li {
+      color: #666;
+      margin-bottom: 5px;
+    }
+
+    .upgrade-btn {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .upgrade-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      background: white;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      border-left: 4px solid #667eea;
+    }
+
+    .stat-box .label {
+      color: #666;
+      font-size: 0.9em;
+      margin-bottom: 10px;
+    }
+
+    .stat-box .value {
+      font-size: 2em;
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    .quick-links {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .quick-links h3 {
+      color: #667eea;
+      margin-bottom: 20px;
+      font-size: 1.3em;
+    }
+
+    .links-grid {
+      display: block;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+
+    .quick-links a {
+      display: block;
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #667eea;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+    }
+
+    .quick-links a:hover {
+      background: #667eea;
+      color: white;
+      border-color: #667eea;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .navbar-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .balance-card .amount {
+        font-size: 2em;
+      }
+
+      .dashboard-container {
+        padding: 20px 10px;
+      }
+
+      .action-buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>Earnify</h1>
+    <div style="display: flex; align-items: center; gap: 20px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <img id="navProfilePic" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E" alt="Profile" style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.2); padding: 3px;">
+      </div>
+      <div class="navbar-links">
+        <a href="about.html">About Us</a>
+        <a href="profile.html">Profile</a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-container">
+    <div class="welcome-section">
+      <div style="display: flex; align-items: center; gap: 20px; justify-content: space-between;">
+        <div>
+          <h2>Welcome back, <span id="userName">User</span>! 👋</h2>
+          <p>Manage your earnings and track your progress</p>
+        </div>
+        <div style="text-align: center;">
+          <img id="profilePicture" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E" alt="Profile Picture" style="width: 100px; height: 100px; border-radius: 50%; background: #f0f0f0; object-fit: cover; cursor: pointer; border: 3px solid #667eea; transition: all 0.3s;" onclick="document.getElementById('picInput').click()">
+          <p style="margin-top: 10px; font-size: 0.9em; color: #667eea; cursor: pointer;" onclick="document.getElementById('picInput').click()">Click to upload</p>
+          <input type="file" id="picInput" accept="image/*" style="display: none;" onchange="uploadProfilePicture(event)">
+        </div>
+      </div>
+    </div>
+
+    <div class="balance-card">
+      <div class="label">Your Current Balance</div>
+      <div class="amount">$<span id="balance">0</span></div>
+    </div>
+
+    <div class="section">
+      <h3>Recent Transactions</h3>
+      <ul id="transactionList"></ul>
+    </div>
+
+    <div class="section">
+      <h3>Available Tasks</h3>
+      <div id="tasksContainer" class="tasks-grid">
+        <!-- Tasks will be loaded here -->
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>Upgrade Your Plan</h3>
+      <div class="upgrade-grid">
+        <div class="upgrade-card" onclick="upgradePlan('basic', 1000)">
+          <h4>Basic</h4>
+          <p>₦1000</p>
+          <ul>
+            <li>5 tasks/day</li>
+            <li>₦200 bonus</li>
+          </ul>
+          <button class="upgrade-btn">Upgrade</button>
+        </div>
+        <div class="upgrade-card" onclick="upgradePlan('premium', 3000)">
+          <h4>Premium</h4>
+          <p>₦3000</p>
+          <ul>
+            <li>10 tasks/day</li>
+            <li>₦500 bonus</li>
+          </ul>
+          <button class="upgrade-btn">Upgrade</button>
+        </div>
+        <div class="upgrade-card" onclick="upgradePlan('vip', 5000)">
+          <h4>VIP</h4>
+          <p>₦5000</p>
+          <ul>
+            <li>20 tasks/day</li>
+            <li>₦1000 bonus</li>
+          </ul>
+          <button class="upgrade-btn">Upgrade</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="action-buttons">
+      <div class="action-card" onclick="location.href='deposit.html'">
+        <div class="icon">💰</div>
+        <h3>Deposit</h3>
+        <p>Add funds to your account</p>
+        <button class="action-btn">Deposit Now</button>
+      </div>
+
+      <div class="action-card" onclick="location.href='withdraw.html'">
+        <div class="icon">💳</div>
+        <h3>Withdraw</h3>
+        <p>Withdraw your earnings</p>
+        <button class="action-btn">Withdraw Now</button>
+      </div>
+
+      <div class="action-card" onclick="location.href='profile.html'">
+        <div class="icon">👤</div>
+        <h3>Profile</h3>
+        <p>Manage your information</p>
+        <button class="action-btn">Edit Profile</button>
+      </div>
+
+      <div class="action-card" onclick="location.href='earning.html'">
+        <div class="icon">📈</div>
+        <h3>Earnings</h3>
+        <p>View your earnings history</p>
+        <button class="action-btn">View Earnings</button>
+      </div>
+
+      <div class="action-card" onclick="showReferralLink()">
+        <div class="icon">👥</div>
+        <h3>Refer Friend</h3>
+        <p>Get your referral link to earn ₦200 per signup</p>
+        <button class="action-btn">Refer Now</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="label">Total Deposits</div>
+        <div class="value">₦<span id="totalDeposits">0</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Total Withdrawals</div>
+        <div class="value">₦<span id="totalWithdrawals">0</span></div>
+      </div>
+      <div class="stat-box">
+        <div class="label">Account Status</div>
+        <div class="value" style="color: #28a745; font-size: 1.2em;">Active ✓</div>
+      </div>
+    </div>
+
+    <div class="quick-links">
+      <h3>Quick Links</h3>
+      <div class="links-grid">
+        <a href="about.html">About Earnify</a>
+        <a href="profile.html">My Profile</a>
+        <a href="earning.html">My Earnings</a>
+        <a href="deposit.html">Add Money</a>
+        <a href="withdraw.html">Cash Out</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Load user data on page load
+    window.addEventListener('load', function() {
+      let user = localStorage.getItem('user');
+      if (!user) {
+        window.location = 'login.html';
+        return;
+      }
+
+      document.getElementById('userName').innerText = user;
+
+      // Daily reset check
+      let today = new Date().toISOString().split('T')[0];
+      let lastReset = localStorage.getItem('lastReset_' + user);
+      if (lastReset !== today) {
+        localStorage.setItem('tasksCompletedToday_' + user, 0);
+        localStorage.setItem('lastReset_' + user, today);
+        // For free users, increment free days used
+        let plan = localStorage.getItem('plan_' + user) || 'free';
+        if (plan === 'free') {
+          let freeDaysUsed = parseInt(localStorage.getItem('freeDaysUsed_' + user) || 0);
+          freeDaysUsed++;
+          localStorage.setItem('freeDaysUsed_' + user, freeDaysUsed);
+        }
+      }
+
+      let balance = localStorage.getItem('balance_' + user) || 0;
+      document.getElementById('balance').innerText = balance;
+
+      let plan = localStorage.getItem('plan_' + user) || 'free';
+      let tasksToday = parseInt(localStorage.getItem('tasksCompletedToday_' + user) || 0);
+      let maxTasks = parseInt(localStorage.getItem('maxTasks_' + user) || 2);
+
+      let planDisplay = plan.charAt(0).toUpperCase() + plan.slice(1);
+      if (plan === 'free') {
+        let freeDaysUsed = parseInt(localStorage.getItem('freeDaysUsed_' + user) || 0);
+        let remainingDays = Math.max(0, 31 - freeDaysUsed);
+        planDisplay += ` | ${remainingDays} days left`;
+      }
+
+      document.getElementById('currentPlan').innerText = planDisplay;
+      document.getElementById('tasksToday').innerText = tasksToday;
+      document.getElementById('maxTasks').innerText = maxTasks;
+
+      loadProfilePicture();
+      loadTasks();
+    });
+
+    const TASKS = [
+      { name: 'Watch Ad', amount: 20, icon: '📺' },
+      { name: 'Like Post', amount: 30, icon: '👍' },
+      { name: 'Click Link', amount: 15, icon: '🔗' }
+    ];
+
+    function loadTasks() {
+      let user = localStorage.getItem('user');
+      let plan = localStorage.getItem('plan_' + user) || 'free';
+      let freeDaysUsed = parseInt(localStorage.getItem('freeDaysUsed_' + user) || 0);
+      let container = document.getElementById('tasksContainer');
+
+      if (plan === 'free' && freeDaysUsed >= 31) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 40px; background: #fff3cd; border: 2px solid #ffeaa7; border-radius: 10px;">
+            <h4 style="color: #856404; margin-bottom: 20px;">Free Trial Expired</h4>
+            <p style="color: #856404; margin-bottom: 20px;">You've used your 31-day free trial. Upgrade to continue earning!</p>
+            <button onclick="document.querySelector('.upgrade-grid .upgrade-card').scrollIntoView()" style="background: #ffc107; color: #212529; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Upgrade Now</button>
+          </div>
+        `;
+        return;
+      }
+
+      let tasksToday = parseInt(localStorage.getItem('tasksCompletedToday_' + user) || 0);
+      let maxTasks = parseInt(localStorage.getItem('maxTasks_' + user) || 2);
+      container.innerHTML = '';
+
+      TASKS.forEach(task => {
+        let card = document.createElement('div');
+        card.className = 'task-card';
+        let canComplete = tasksToday < maxTasks;
+        card.innerHTML = `
+          <div class="icon">${task.icon}</div>
+          <h4>${task.name}</h4>
+          <p>Earn ₦${task.amount}</p>
+          <button onclick="completeTask('${task.name}', ${task.amount})" ${canComplete ? '' : 'disabled'}>
+            ${canComplete ? 'Complete' : 'Limit Reached'}
+          </button>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function completeTask(name, amount) {
+      let user = localStorage.getItem('user');
+      let plan = localStorage.getItem('plan_' + user) || 'free';
+      let freeDaysUsed = parseInt(localStorage.getItem('freeDaysUsed_' + user) || 0);
+
+      if (plan === 'free' && freeDaysUsed >= 31) {
+        alert('Your free trial has expired. Please upgrade to continue earning.');
+        return;
+      }
+
+      let tasksToday = parseInt(localStorage.getItem('tasksCompletedToday_' + user) || 0);
+      let maxTasks = parseInt(localStorage.getItem('maxTasks_' + user) || 2);
+
+      if (tasksToday >= maxTasks) {
+        alert('Daily task limit reached!');
+        return;
+      }
+
+      let balance = parseInt(localStorage.getItem('balance_' + user) || 0);
+      balance += amount;
+      localStorage.setItem('balance_' + user, balance);
+      document.getElementById('balance').innerText = balance;
+
+      tasksToday++;
+      localStorage.setItem('tasksCompletedToday_' + user, tasksToday);
+      document.getElementById('tasksToday').innerText = tasksToday;
+
+      // Log earning
+      let earnings = JSON.parse(localStorage.getItem('earnings_' + user) || '[]');
+      let today = new Date().toISOString().split('T')[0];
+      earnings.push({
+        date: today,
+        description: name,
+        amount: amount
+      });
+      localStorage.setItem('earnings_' + user, JSON.stringify(earnings));
+
+      alert(`Task completed! +₦${amount}`);
+      loadTasks(); // Refresh tasks
+    }
+
+    function upgradePlan(plan, price) {
+      let user = localStorage.getItem('user');
+      let balance = parseInt(localStorage.getItem('balance_' + user) || 0);
+
+      if (balance < price) {
+        alert(`Insufficient balance! You need ₦${price} to upgrade to ${plan}.`);
+        return;
+      }
+
+      balance -= price;
+      localStorage.setItem('balance_' + user, balance);
+      document.getElementById('balance').innerText = balance;
+
+      localStorage.setItem('plan_' + user, plan);
+
+      let maxTasks, bonus;
+      if (plan === 'basic') {
+        maxTasks = 5;
+        bonus = 200;
+      } else if (plan === 'premium') {
+        maxTasks = 10;
+        bonus = 500;
+      } else if (plan === 'vip') {
+        maxTasks = 20;
+        bonus = 1000;
+      }
+
+      localStorage.setItem('maxTasks_' + user, maxTasks);
+
+      // Add bonus
+      balance += bonus;
+      localStorage.setItem('balance_' + user, balance);
+      document.getElementById('balance').innerText = balance;
+
+      // Log bonus
+      let earnings = JSON.parse(localStorage.getItem('earnings_' + user) || '[]');
+      let today = new Date().toISOString().split('T')[0];
+      earnings.push({
+        date: today,
+        description: `Upgrade Bonus - ${plan.charAt(0).toUpperCase() + plan.slice(1)} Plan`,
+        amount: bonus
+      });
+      localStorage.setItem('earnings_' + user, JSON.stringify(earnings));
+
+      document.getElementById('currentPlan').innerText = plan.charAt(0).toUpperCase() + plan.slice(1);
+      document.getElementById('maxTasks').innerText = maxTasks;
+
+      alert(`Upgrade successful! Welcome to ${plan} plan. +₦${bonus} bonus added!`);
+      loadTasks();
+    }
+
+    function earnMoney(description, amount) {
+      // Keep for compatibility, but not used
+    }
+
+    function showReferralLink() {
+      let user = localStorage.getItem('user');
+      let referralCode = localStorage.getItem('referralCode_' + user);
+      let link = window.location.origin + '/register.html?ref=' + referralCode;
+      navigator.clipboard.writeText(link).then(() => {
+        alert('Referral link copied to clipboard!\n\n' + link + '\n\nShare this link with friends. You earn ₦200 when they register.');
+      }).catch(() => {
+        let textArea = document.createElement('textarea');
+        textArea.value = link;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('Referral link copied to clipboard!\n\n' + link + '\n\nShare this link with friends. You earn ₦200 when they register.');
+      });
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('user');
+        window.location = 'login.html';
+      }
+    }
+  </script>
+</body>
+</html>

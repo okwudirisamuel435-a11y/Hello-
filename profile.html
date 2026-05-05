@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Profile - Earnify</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f7fa;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 20px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar h1 {
+      font-size: 1.8em;
+      font-weight: 600;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .navbar-links a {
+      color: white;
+      text-decoration: none;
+      font-weight: 500;
+      transition: opacity 0.3s;
+    }
+
+    .navbar-links a:hover {
+      opacity: 0.8;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: 1px solid white;
+      cursor: pointer;
+      color: white;
+      font-weight: 500;
+      transition: all 0.3s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .profile-container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+    }
+
+    .profile-header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 40px;
+      text-align: center;
+      color: white;
+    }
+
+    .profile-pic {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 4px solid white;
+      margin: 0 auto 20px;
+      object-fit: cover;
+      cursor: pointer;
+      transition: transform 0.3s;
+      background: rgba(255,255,255,0.2);
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.05);
+    }
+
+    .profile-name {
+      font-size: 1.8em;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .profile-status {
+      font-size: 1em;
+      opacity: 0.9;
+    }
+
+    .profile-body {
+      padding: 40px;
+    }
+
+    .info-section {
+      margin-bottom: 30px;
+    }
+
+    .section-title {
+      color: #667eea;
+      font-size: 1.3em;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 10px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin-bottom: 20px;
+    }
+
+    .info-item {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 10px;
+    }
+
+    .info-label {
+      color: #667eea;
+      font-weight: 600;
+      font-size: 0.9em;
+      margin-bottom: 5px;
+    }
+
+    .info-value {
+      color: #333;
+      font-size: 1.1em;
+      word-break: break-all;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      color: #667eea;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1em;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-size: 1em;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #667eea;
+    }
+
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-bottom: 30px;
+    }
+
+    .stat-box {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      border-left: 4px solid #667eea;
+    }
+
+    .stat-label {
+      color: #666;
+      font-size: 0.9em;
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      color: #667eea;
+      font-size: 1.8em;
+      font-weight: bold;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .upload-pic-text {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.9em;
+      cursor: pointer;
+    }
+
+    /* Bank Linking Styles */
+    .bank-info-box {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      border-left: 4px solid #667eea;
+      margin-bottom: 20px;
+    }
+
+    .bank-details {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .bank-status {
+      color: #28a745;
+      font-weight: 600;
+    }
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.3s;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 5% auto;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      animation: slideDown 0.3s;
+    }
+
+    @keyframes slideDown {
+      from {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 2px solid #667eea;
+      padding-bottom: 15px;
+    }
+
+    .modal-header h2 {
+      color: #667eea;
+      font-size: 1.5em;
+    }
+
+    .close-btn {
+      color: #666;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .close-btn:hover {
+      color: #667eea;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: border-color 0.3s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: #667eea;
+    }
+
+    .bank-list {
+      max-height: 300px;
+      overflow-y: auto;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 20px;
+    }
+
+    .bank-option {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .bank-option:hover {
+      background: #f0f0f0;
+      padding-left: 20px;
+    }
+
+    .bank-option.selected {
+      background: #667eea;
+      color: white;
+      font-weight: 600;
+    }
+
+    .verification-step {
+      display: none;
+    }
+
+    .verification-step.active {
+      display: block;
+    }
+
+    .verification-message {
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .verification-success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .verification-error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .action-buttons {
+        flex-direction: column;
+      }
+
+      .profile-container {
+        margin: 20px auto;
+        padding: 10px;
+      }
+
+      .modal-content {
+        width: 95%;
+        margin: 10% auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="navbar">
+    <h1>Earnify</h1>
+    <div class="navbar-links">
+      <a href="dashboard.html">Dashboard</a>
+      <button class="back-btn" onclick="window.location='dashboard.html'">Back</button>
+    </div>
+  </div>
+
+  <div class="profile-container">
+    <div class="profile-card">
+      <div class="profile-header">
+        <img id="profilePic" class="profile-pic" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E" alt="Profile Picture" onclick="document.getElementById('picInput').click()">
+        <p class="upload-pic-text" onclick="document.getElementById('picInput').click()">Click to change picture</p>
+        <input type="file" id="picInput" class="file-input-hidden" accept="image/*" onchange="uploadProfilePicture(event)">
+        <div class="profile-name" id="profileNameDisplay">User Profile</div>
+        <div class="profile-status">Active Member Since Today</div>
+      </div>
+
+      <div class="profile-body">
+        <!-- Statistics Section -->
+        <div class="info-section">
+          <h2 class="section-title">Account Statistics</h2>
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Current Balance</div>
+              <div class="stat-value">₦<span id="statBalance">0</span></div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Account Type</div>
+              <div class="stat-value">Standard</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Status</div>
+              <div class="stat-value" style="color: #28a745;">Active</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Referral Section -->
+        <div class="info-section">
+          <h2 class="section-title">Referral Program</h2>
+          <div class="info-item">
+            <div class="info-label">Your Referral Link</div>
+            <div class="info-value" id="referralLink" style="word-break: break-all; cursor: pointer;" onclick="copyReferralLink()">Click to copy: register.html?ref=<span id="userPhone">-</span></div>
+          </div>
+          <p style="margin-top: 10px; color: #666; font-size: 0.9em;">Share this link with friends. When they register using your link, you earn ₦150!</p>
+        </div>
+
+        <!-- Personal Information Section -->
+        <div class="info-section">
+          <h2 class="section-title">Personal Information</h2>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Phone Number</div>
+              <div class="info-value" id="phoneDisplay">-</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Email</div>
+              <div class="info-value" id="emailDisplay">Not set</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Full Name</div>
+              <div class="info-value" id="nameDisplay">Not set</div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Date of Birth</div>
+              <div class="info-value" id="dobDisplay">Not set</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Editable Information -->
+        <div class="info-section">
+          <h2 class="section-title">Edit Profile</h2>
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter your username">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email">
+          </div>
+          <div class="form-group">
+            <label for="balance">Current Balance</label>
+            <input type="text" id="balance" readonly>
+          </div>
+
+          <div class="action-buttons">
+            <button class="btn btn-primary" onclick="updateProfile(event)">Save Changes</button>
+          </div>
+        </div>
+
+        <!-- Bank Account Section -->
+        <div class="info-section">
+          <h2 class="section-title">Bank Account for Withdrawal</h2>
+          <div id="bankAccountInfo" class="bank-info-box">
+            <div class="bank-details">
+              <strong>Bank Account:</strong> <span id="linkedBank">Not linked</span>
+            </div>
+            <div class="bank-details">
+              <strong>Account Number:</strong> <span id="linkedAccountNumber">-</span>
+            </div>
+            <div class="bank-details">
+              <strong>Account Holder:</strong> <span id="linkedAccountHolder">-</span>
+            </div>
+            <div class="bank-status" id="bankStatus"></div>
+          </div>
+          <button class="btn btn-primary" onclick="openBankModal()">Link Bank Account</button>
+          <button class="btn btn-secondary" id="unlinkBtn" onclick="unlinkBank()" style="display: none;">Unlink Bank</button>
+        </div>
+
+        <!-- Account Section -->
+        <div class="info-section">
+          <h2 class="section-title">Account Settings</h2>
+          <div class="action-buttons">
+            <button class="btn btn-secondary" onclick="changePassword()">Change Password</button>
+            <button class="btn btn-secondary" onclick="logout()">Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bank Linking Modal -->
+  <div id="bankModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Link Bank Account</h2>
+        <span class="close-btn" onclick="closeBankModal()">&times;</span>
+      </div>
+      
+      <div style="background: #e7f3ff; border-left: 4px solid #0066cc; padding: 12px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9em; color: #0066cc;">
+        <strong>ℹ️ How it works:</strong> Enter your bank account number, select your bank, and we'll verify it matches your profile name.
+      </div>
+
+      <!-- Step 1: Enter Account Number -->
+      <div id="step1" class="verification-step active">
+        <div class="form-group">
+          <label for="accountNumber">Enter Your Account Number</label>
+          <input type="text" id="accountNumber" placeholder="Enter your 10-digit account number" maxlength="20" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+          <small style="color: #666; margin-top: 5px; display: block;">We'll use this with your bank selection to verify your account details</small>
+        </div>
+        <button class="btn btn-primary" onclick="verifyAccountNumber()" style="width: 100%;">Next</button>
+      </div>
+
+      <!-- Step 2: Select Bank -->
+      <div id="step2" class="verification-step">
+        <p style="margin-bottom: 15px; color: #666;"><strong>Step 2 of 4:</strong> Select your bank from the list below</p>
+        <div class="search-box">
+          <input type="text" class="search-input" id="bankSearch" placeholder="Search for your bank (e.g., GTBank, Kuda, Opay)..." oninput="searchBanks()">
+        </div>
+        <div class="bank-list" id="bankList"></div>
+        <button class="btn btn-primary" onclick="confirmBankSelection()" style="width: 100%; margin-top: 15px;">Next</button>
+        <button class="btn btn-secondary" onclick="previousStep()" style="width: 100%; margin-top: 10px;">Back</button>
+      </div>
+
+      <!-- Step 3: Confirm Fetched Account Details -->
+      <div id="step3" class="verification-step">
+        <p style="margin-bottom: 20px; color: #667eea; font-weight: 600;"><strong>Step 3 of 3:</strong> Confirm Your Account Details From Bank</p>
+        
+        <div style="background: #e7f3ff; border-left: 4px solid #0066cc; padding: 12px; border-radius: 5px; margin-bottom: 20px; font-size: 0.9em; color: #0066cc;">
+          <strong>ℹ️ We found the following account details:</strong>
+        </div>
+
+        <div class="form-group">
+          <label>Account Number</label>
+          <input type="text" id="displayAccountNumber3" readonly style="background: #f0f0f0; cursor: not-allowed;">
+        </div>
+        <div class="form-group">
+          <label>Bank Name</label>
+          <input type="text" id="displayBank3" readonly style="background: #f0f0f0; cursor: not-allowed;">
+        </div>
+        <div class="form-group">
+          <label style="color: #28a745; font-weight: 600;">Account Holder Name (From Bank)</label>
+          <input type="text" id="fetchedName3" readonly style="background: #d4edda; cursor: not-allowed; color: #155724; font-weight: 600; font-size: 1.1em;">
+        </div>
+
+        <div id="confirmationMessage" style="padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; background: #fff3cd; border-left: 4px solid #ffc107; color: #856404;">
+          <strong>Is this your account?</strong> Please confirm the account holder name matches your actual account.
+        </div>
+
+        <div class="action-buttons" style="display: flex; gap: 10px;">
+          <button class="btn btn-primary" id="confirmFetchedBtn" onclick="confirmFetchedDetails()" style="flex: 1;">✓ Yes, This is My Account</button>
+          <button class="btn btn-secondary" id="rejectFetchedBtn" onclick="rejectFetchedDetails()" style="flex: 1;">✗ No, This is Wrong</button>
+        </div>
+        <button class="btn btn-secondary" onclick="previousStep()" style="width: 100%; margin-top: 10px;">Back</button>
+      </div>
+
+      <!-- Step 4: Verify Profile Match -->
+      <div id="step4" class="verification-step">
+        <p style="margin-bottom: 20px; color: #667eea; font-weight: 600;"><strong>Step 4 of 4:</strong> Verify Profile Match</p>
+        <div id="verificationMessage"></div>
+        <div class="form-group">
+          <label>Your Full Name (From Profile)</label>
+          <input type="text" id="profileFullName" readonly style="background: #f0f0f0; cursor: not-allowed;">
+        </div>
+        <div class="form-group">
+          <label style="color: #28a745; font-weight: 600;">Account Holder Name (From Bank)</label>
+          <input type="text" id="fetchedNameFinal" readonly style="background: #d4edda; cursor: not-allowed; color: #155724; font-weight: 600; font-size: 1.1em;">
+        </div>
+
+        <div id="confirmMessage" style="padding: 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 500;"></div>
+        <button class="btn btn-primary" id="confirmBtn" onclick="confirmBankLink()" style="width: 100%; display: none;">✓ Confirm & Link Account</button>
+        <button class="btn btn-primary" id="declineBtn" onclick="declineBankLink()" style="width: 100%; display: none; background: #e74c3c;">✗ Names Don't Match - Try Again</button>
+        <button class="btn btn-secondary" onclick="previousStep()" style="width: 100%; margin-top: 10px;">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    // Load profile on page load
+    window.addEventListener('load', function() {
+      let user = localStorage.getItem('user');
+      if (!user) {
+        window.location = 'login.html';
+        return;
+      }
+
+      loadProfile();
+      loadProfilePicture();
+      loadBankInfo();
+    });
+
+    function loadProfile() {
+      let user = localStorage.getItem('user');
+      document.getElementById('phoneDisplay').innerText = user;
+      document.getElementById('profileNameDisplay').innerText = user;
+
+      let fullName = localStorage.getItem(user + '_fullName') || '';
+      let email = localStorage.getItem(user + '_email') || '';
+      let dob = localStorage.getItem(user + '_dob') || '';
+      let bio = localStorage.getItem(user + '_bio') || '';
+
+      document.getElementById('fullName').value = fullName;
+      document.getElementById('email').value = email;
+      document.getElementById('dob').value = dob;
+      document.getElementById('bio').value = bio;
+
+      document.getElementById('nameDisplay').innerText = fullName || 'Not set';
+      document.getElementById('emailDisplay').innerText = email || 'Not set';
+      document.getElementById('dobDisplay').innerText = dob || 'Not set';
+
+      let balance = localStorage.getItem('balance_' + user) || 0;
+      document.getElementById('statBalance').innerText = balance;
+
+      document.getElementById('userPhone').innerText = user;
+    }
+
+    function saveProfile() {
+      let user = localStorage.getItem('user');
+      let fullName = document.getElementById('fullName').value;
+      let email = document.getElementById('email').value;
+      let dob = document.getElementById('dob').value;
+      let bio = document.getElementById('bio').value;
+
+      if (!fullName || !email) {
+        alert('Please fill in all required fields');
+        return;
+      }
+
+      localStorage.setItem(user + '_fullName', fullName);
+      localStorage.setItem(user + '_email', email);
+      localStorage.setItem(user + '_dob', dob);
+      localStorage.setItem(user + '_bio', bio);
+
+      document.getElementById('nameDisplay').innerText = fullName;
+      document.getElementById('emailDisplay').innerText = email;
+      document.getElementById('dobDisplay').innerText = dob;
+      document.getElementById('profileNameDisplay').innerText = fullName;
+
+      alert('Profile updated successfully!');
+    }
+
+    function resetForm() {
+      loadProfile();
+    }
+
+    function changePassword() {
+      let newPass = prompt('Enter your new password:');
+      if (newPass && newPass.length >= 4) {
+        let user = localStorage.getItem('user');
+        localStorage.setItem(user, newPass);
+        alert('Password changed successfully!');
+      } else if (newPass) {
+        alert('Password must be at least 4 characters');
+      }
+    }
+
+    function logout() {
+      if (confirm('Are you sure you want to logout?')) {
+        localStorage.removeItem('user');
+        window.location = 'login.html';
+      }
+    }
+
+    function copyReferralLink() {
+      let user = localStorage.getItem('user');
+      let link = window.location.origin + '/register.html?ref=' + user;
+      navigator.clipboard.writeText(link).then(() => {
+        alert('Referral link copied to clipboard!');
+      }).catch(() => {
+        // Fallback for older browsers
+        let textArea = document.createElement('textarea');
+        textArea.value = link;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        alert('Referral link copied to clipboard!');
+      });
+    }
+
+    // Comprehensive Nigerian Banks List (including online banks)
+    const BANKS = [
+      // Traditional Banks
+      { name: 'Access Bank Nigeria', code: '044' },
+      { name: 'Eco Bank Nigeria', code: '050' },
+      { name: 'First Bank of Nigeria', code: '011' },
+      { name: 'Guaranty Trust Bank (GTBank)', code: '058' },
+      { name: 'United Bank for Africa (UBA)', code: '033' },
+      { name: 'Zenith Bank', code: '057' },
+      { name: 'Sterling Bank', code: '232' },
+      { name: 'FCMB Bank', code: '214' },
+      { name: 'Wema Bank', code: '035' },
+      { name: 'Polaris Bank', code: '076' },
+      { name: 'Standard Chartered Bank', code: '068' },
+      { name: 'Stanbic IBTC Bank', code: '221' },
+      { name: 'Diamond Bank', code: '063' },
+      { name: 'Fidelity Bank', code: '070' },
+      { name: 'ICBC Bank', code: '102' },
+      { name: 'Skye Bank', code: '076' },
+      { name: 'Keystone Bank', code: '082' },
+      { name: 'Providus Bank', code: '101' },
+      { name: 'Titan Trust Bank', code: '102' },
+      { name: 'Heritage Bank', code: '030' },
+      { name: 'Jaiz Bank', code: '301' },
+      
+      // Online Banks & FinTechs
+      { name: 'Kuda Bank', code: '090267' },
+      { name: 'Opay', code: '100004' },
+      { name: 'Moniepoint', code: '100006' },
+      { name: 'PalmPay', code: '100018' },
+      { name: 'Payporte', code: '100020' },
+      { name: 'Flutterwave OPay', code: '100002' },
+      { name: 'NIP Enabled Fintech', code: '999999' },
+      { name: 'Remita', code: '100002' },
+      { name: 'Interswitch', code: '100001' },
+      { name: 'TeamApt (Paga)', code: '100008' },
+      { name: 'Migo', code: '100017' },
+      { name: 'Speedier', code: '100012' },
+      { name: 'OKash', code: '100010' }
+    ];
+
+    // Mock database simulating bank accounts (for demo)
+    const MOCK_BANK_ACCOUNTS = {
+      // Access Bank (044)
+      '1234567890_044': 'John Doe',
+      '2023001001_044': 'Chioma Adewale',
+      '0000111111_044': 'Test User',
+      
+      // GTBank (058)
+      '0987654321_058': 'Jane Smith',
+      '2023002001_058': 'Emeka Okonkwo',
+      
+      // UBA (033)
+      '1111111111_033': 'Test User',
+      '2023003001_033': 'Folake Toyin',
+      
+      // First Bank (011)
+      '3333333333_011': 'Demo Account',
+      '2023004001_011': 'Ibrahim Hassan',
+      
+      // Kuda Bank (090267)
+      '2222222222_090267': 'Kuda User',
+      '2023005001_090267': 'Sarah Johnson',
+      
+      // Opay (100004)
+      '3333333333_100004': 'Opay Customer',
+      '2023006001_100004': 'David Eze',
+      
+      // Moniepoint (100006)
+      '4444444444_100006': 'Moniepoint User',
+      '2023007001_100006': 'Grace Nnamdi',
+      
+      // PalmPay (100018)
+      '5555555555_100018': 'PalmPay Member',
+      '2023008001_100018': 'Amara Chidi',
+      
+      // Zenith Bank (057)
+      '6666666666_057': 'Zenith User',
+      '2023009001_057': 'Tunde Adebayo',
+      
+      // Sterling Bank (232)
+      '7777777777_232': 'Sterling User',
+      '2023010001_232': 'Blessing Okoro'
+    };
+
+    let currentStep = 1;
+    let selectedBank = null;
+    let selectedAccountNumber = null;
+    let fetchedAccountName = null;
+
+    function openBankModal() {
+      document.getElementById('bankModal').style.display = 'block';
+      renderBankList();
+      loadBankInfo();
+    }
+
+    function closeBankModal() {
+      document.getElementById('bankModal').style.display = 'none';
+      resetBankForm();
+    }
+
+    function resetBankForm() {
+      currentStep = 1;
+      selectedBank = null;
+      selectedAccountNumber = null;
+      document.getElementById('accountNumber').value = '';
+      document.getElementById('bankSearch').value = '';
+      showStep(1);
+    }
+
+    function fetchBankAccountName(accountNumber, bank) {
+      // Simulate API call to bank to fetch account name
+      let key = accountNumber + '_' + bank.code;
+      
+      if (MOCK_BANK_ACCOUNTS[key]) {
+        return MOCK_BANK_ACCOUNTS[key];
+      }
+      
+      // For demo purposes, if not in mock database, return null
+      // In production, this would call a real bank API
+      return null;
+    }
+
+    function verifyAccountNumber() {
+      let accountNumber = document.getElementById('accountNumber').value.trim();
+      if (!accountNumber || accountNumber.length < 10) {
+        alert('Please enter a valid account number (minimum 10 digits)');
+        return;
+      }
+      selectedAccountNumber = accountNumber;
+      showStep(2);
+    }
+
+    function renderBankList(filter = '') {
+      let bankList = document.getElementById('bankList');
+      let filteredBanks = BANKS.filter(bank => 
+        bank.name.toLowerCase().includes(filter.toLowerCase()) ||
+        bank.code.includes(filter)
+      );
+
+      bankList.innerHTML = '';
+      filteredBanks.forEach(bank => {
+        let div = document.createElement('div');
+        div.className = 'bank-option';
+        div.innerHTML = `<strong>${bank.name}</strong> (${bank.code})`;
+        div.onclick = function() {
+          document.querySelectorAll('.bank-option').forEach(el => el.classList.remove('selected'));
+          this.classList.add('selected');
+          selectedBank = bank;
+        };
+        bankList.appendChild(div);
+      });
+    }
+
+    function searchBanks() {
+      let searchTerm = document.getElementById('bankSearch').value;
+      renderBankList(searchTerm);
+    }
+
+    function confirmBankSelection() {
+      if (!selectedBank) {
+        alert('Please select a bank');
+        return;
+      }
+      
+      // Fetch account name from bank
+      fetchedAccountName = fetchBankAccountName(selectedAccountNumber, selectedBank);
+      
+      if (!fetchedAccountName) {
+        alert('❌ Account number not found for the selected bank.\n\nPlease verify:\n1. Your account number is correct\n2. You selected the correct bank');
+        return;
+      }
+      
+      // Show the fetched details for confirmation
+      showStep(3);
+      showFetchedDetails();
+    }
+
+    function showFetchedDetails() {
+      document.getElementById('displayAccountNumber3').value = selectedAccountNumber;
+      document.getElementById('displayBank3').value = selectedBank.name;
+      document.getElementById('fetchedName3').value = fetchedAccountName;
+    }
+
+    function confirmFetchedDetails() {
+      // User confirmed that the fetched account details are correct
+      showStep(4);
+      verifyBankDetails();
+    }
+
+    function rejectFetchedDetails() {
+      alert('⚠️ Please verify the following:\n\n1. Your account number is correct\n2. You selected the correct bank\n3. The account holder name is accurate\n\nTry again with the correct information.');
+      selectedBank = null;
+      selectedAccountNumber = null;
+      fetchedAccountName = null;
+      showStep(2);
+      document.getElementById('bankSearch').value = '';
+      renderBankList();
+    }
+
+    function verifyBankDetails() {
+      let user = localStorage.getItem('user');
+      let profileFullName = localStorage.getItem(user + '_fullName') || '';
+      
+      document.getElementById('fetchedNameFinal').value = fetchedAccountName;
+      document.getElementById('profileFullName').value = profileFullName;
+
+      // Check if names match (case-insensitive, handle partial matches)
+      let normalizedFetched = fetchedAccountName.toUpperCase().trim();
+      let normalizedProfile = profileFullName.toUpperCase().trim();
+      let isMatch = normalizedFetched === normalizedProfile || 
+                    normalizedProfile.includes(normalizedFetched) ||
+                    normalizedFetched.includes(normalizedProfile) ||
+                    normalizedFetched.split(' ')[0] === normalizedProfile.split(' ')[0]; // First name match
+
+      let confirmMsg = document.getElementById('confirmMessage');
+      let confirmBtn = document.getElementById('confirmBtn');
+      let declineBtn = document.getElementById('declineBtn');
+
+      if (isMatch) {
+        confirmMsg.className = 'verification-message verification-success';
+        confirmMsg.innerHTML = '✓ Perfect! The account holder name matches your profile name. You can now link this account.';
+        confirmBtn.style.display = 'block';
+        declineBtn.style.display = 'none';
+      } else {
+        confirmMsg.className = 'verification-message verification-error';
+        confirmMsg.innerHTML = '✗ ERROR: Account holder name does NOT match your profile name! <br><br><strong>Account says:</strong> ' + fetchedAccountName + '<br><strong>Profile says:</strong> ' + profileFullName + '<br><br>To fix this, you can:\n• Update your profile name to match the bank account name\n• Link a different bank account\n\nWould you like to try again?';
+        confirmBtn.style.display = 'none';
+        declineBtn.style.display = 'block';
+      }
+    }
+
+    function confirmBankLink() {
+      let user = localStorage.getItem('user');
+      let profileFullName = localStorage.getItem(user + '_fullName');
+      
+      localStorage.setItem(user + '_bank', selectedBank.name);
+      localStorage.setItem(user + '_bankCode', selectedBank.code);
+      localStorage.setItem(user + '_accountNumber', selectedAccountNumber);
+      localStorage.setItem(user + '_accountHolder', profileFullName);
+
+      alert('Bank account linked successfully!');
+      closeBankModal();
+      loadBankInfo();
+    }
+
+    function declineBankLink() {
+      alert('❌ Bank account linking failed!\n\n' + fetchedAccountName + ' ≠ ' + (localStorage.getItem(localStorage.getItem('user') + '_fullName') || 'Your Name') + '\n\nThe account holder name does not match your profile.\n\nPlease:\n1. Verify the account number is correct\n2. Verify you selected the correct bank\n3. Update your profile name to match your bank account name');
+      selectedBank = null;
+      selectedAccountNumber = null;
+      fetchedAccountName = null;
+      showStep(1);
+    }
+
+    function loadBankInfo() {
+      let user = localStorage.getItem('user');
+      let linkedBank = localStorage.getItem(user + '_bank');
+      
+      if (linkedBank) {
+        document.getElementById('bankAccountInfo').style.display = 'block';
+        document.getElementById('linkedBank').innerText = linkedBank;
+        document.getElementById('linkedAccountNumber').innerText = localStorage.getItem(user + '_accountNumber');
+        document.getElementById('linkedAccountHolder').innerText = localStorage.getItem(user + '_accountHolder');
+        document.getElementById('bankStatus').innerText = '✓ Account Verified';
+        document.getElementById('unlinkBtn').style.display = 'inline-block';
+      }
+    }
+
+    function unlinkBank() {
+      if (confirm('Are you sure you want to unlink your bank account?')) {
+        let user = localStorage.getItem('user');
+        localStorage.removeItem(user + '_bank');
+        localStorage.removeItem(user + '_bankCode');
+        localStorage.removeItem(user + '_accountNumber');
+        localStorage.removeItem(user + '_accountHolder');
+        
+        document.getElementById('linkedBank').innerText = 'Not linked';
+        document.getElementById('linkedAccountNumber').innerText = '-';
+        document.getElementById('linkedAccountHolder').innerText = '-';
+        document.getElementById('bankStatus').innerText = '';
+        document.getElementById('unlinkBtn').style.display = 'none';
+        alert('Bank account unlinked successfully!');
+      }
+    }
+
+    function showStep(step) {
+      currentStep = step;
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.remove('active');
+      document.getElementById('step3').classList.remove('active');
+      document.getElementById('step4').classList.remove('active');
+      document.getElementById('step' + step).classList.add('active');
+    }
+
+    function previousStep() {
+      if (currentStep > 1) {
+        showStep(currentStep - 1);
+      }
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      let modal = document.getElementById('bankModal');
+      if (event.target == modal) {
+        closeBankModal();
+      }
+    }
+  </script>
+</body>
+</html>

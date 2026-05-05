@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Earnify - Home</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(180deg, #f8fbff 0%, #eef2ff 100%);
+      color: #1f2937;
+      min-height: 100vh;
+    }
+
+    .page-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 0;
+    }
+
+    .brand {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #3730a3;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #4f46e5;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      text-decoration: underline;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+      padding: 80px 0;
+    }
+
+    .hero-copy h1 {
+      font-size: clamp(2.75rem, 3.5vw, 4.5rem);
+      line-height: 1.05;
+      color: #1f2937;
+      margin-bottom: 20px;
+    }
+
+    .hero-copy p {
+      max-width: 620px;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: #4b5563;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      padding: 16px 28px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 35px rgba(79, 70, 229, 0.2);
+    }
+
+    .btn-secondary {
+      background: white;
+      color: #4f46e5;
+      border: 2px solid #c7d2fe;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(79, 70, 229, 0.1);
+    }
+
+    .hero-visual {
+      position: relative;
+      background: linear-gradient(180deg, #eef2ff 0%, #ffffff 100%);
+      border-radius: 32px;
+      padding: 35px;
+      box-shadow: 0 30px 80px rgba(99, 102, 241, 0.12);
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+    }
+
+    .hero-card h3 {
+      margin-bottom: 14px;
+      color: #3730a3;
+      font-size: 1.25rem;
+    }
+
+    .hero-card p {
+      color: #4b5563;
+      line-height: 1.75;
+      margin-bottom: 20px;
+    }
+
+    .feature-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 10px 16px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 45px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 18px 50px rgba(15, 23, 42, 0.06);
+      text-align: center;
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1f2937;
+      margin-bottom: 12px;
+    }
+
+    .stat-card p {
+      color: #6b7280;
+      line-height: 1.7;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      color: #1f2937;
+      margin-bottom: 24px;
+      font-weight: 700;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+      margin-bottom: 60px;
+    }
+
+    .feature-card {
+      background: white;
+      border-radius: 24px;
+      padding: 26px;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.05);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.1);
+    }
+
+    .feature-card h3 {
+      margin-bottom: 14px;
+      color: #3730a3;
+      font-size: 1.15rem;
+    }
+
+    .feature-card p {
+      color: #4b5563;
+      line-height: 1.8;
+    }
+
+    .testimonial {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.07);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .testimonial-text {
+      color: #4b5563;
+      line-height: 1.9;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .author-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .author-meta {
+      color: #1f2937;
+    }
+
+    .author-meta p {
+      font-weight: 700;
+    }
+
+    .author-meta span {
+      display: block;
+      color: #6b7280;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 1024px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .stats,
+      .features-grid,
+      .testimonial {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 40px 0;
+      }
+
+      .hero-card,
+      .stat-card,
+      .feature-card,
+      .testimonial {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="nav">
+      <div class="brand">Earnify</div>
+      <nav class="nav-links">
+        <a href="about.html">About</a>
+        <a href="login.html">Login</a>
+        <a href="register.html">Register</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Earn faster, manage smarter, withdraw securely.</h1>
+          <p>Earnify helps you turn every task into a payout, track your balance, and withdraw to verified bank accounts with confidence.</p>
+          <div class="hero-actions">
+            <a onclick="startEarning()" class="btn-primary">Get Started</a>
+            <a href="login.html" class="btn-secondary">Sign In</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="feature-pill">Trusted earnings platform</div>
+            <h3>Digital wallet designed for real users</h3>
+            <p>Seamlessly deposit, track, and withdraw funds while keeping your money secure and under your control.</p>
+            <div class="stats" style="margin-top: 24px;">
+              <div class="stat-card">
+                <span>₦120K+</span>
+                <p>Paid out to users</p>
+              </div>
+              <div class="stat-card">
+                <span>13K+</span>
+                <p>Active users</p>
+              </div>
+              <div class="stat-card">
+                <span>24/7</span>
+                <p>Support whenever you need it</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title">Why Earnify?</div>
+        <div class="features-grid">
+          <div class="feature-card">
+            <h3>Flexible Earnings</h3>
+            <p>Earn by completing tasks, referring friends, and taking part in promotions — all in one place.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Secure Wallet</h3>
+            <p>Store your balance safely and withdraw to a verified bank account using secure checks and validation.</p>
+          </div>
+          <div class="feature-card">
+            <h3>Fast Withdrawals</h3>
+            <p>Complete withdrawals with minimal fees and a clean tracking history so you always know where your money is.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <div class="testimonial">
+          <div>
+            <p class="testimonial-text">"Earnify helped me turn my spare time into extra cash. The dashboard is clean, the bank linking is easy, and withdrawals are fast."</p>
+            <div class="testimonial-author">
+              <div class="author-circle">AN</div>
+              <div class="author-meta">
+                <p>Amina N.</p>
+                <span>Freelancer, Lagos</span>
+              </div>
+            </div>
+          </div>
+          <div style="text-align: right; font-size: 3rem; color: #e0e7ff;">“</div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function startEarning() {
+      let user = localStorage.getItem('user');
+      if (user) {
+        window.location = 'dashboard.html';
+      } else {
+        window.location = 'register.html';
+      }
+    }
+  </script>
+</body>
+</html>

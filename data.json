@@ -1,0 +1,43 @@
+{
+  "users": [
+    {
+      "id": "56d27c8d-3baf-4e65-ac2c-bdd43089d699",
+      "username": "crazy joker",
+      "email": null,
+      "password": "$2a$10$Un898dq4FJC9RqoJvUq4.OEpQq8ZawlLqszAZV67UE1/XOLFEjwey",
+      "phone": "09043287883",
+      "balance": 0,
+      "blocked": false,
+      "signInCount": 0,
+      "lastLogin": null,
+      "emailVerified": false,
+      "phoneVerified": true,
+      "ip": "::1",
+      "createdAt": "2026-05-05T10:30:01.072Z"
+    }
+  ],
+  "transactions": [],
+  "resetTokens": {},
+  "verificationCodes": {},
+  "magicTokens": {},
+  "pendingRegistrations": {},
+  "phoneRegistrationIps": {
+    "09043287883": "::1"
+  },
+  "ipSignupCount": {
+    "::1": 1
+  },
+  "activityLogs": [
+    {
+      "id": "7b770e3a-df81-48f5-a091-9af9453abb3e",
+      "userId": "56d27c8d-3baf-4e65-ac2c-bdd43089d699",
+      "action": "registration",
+      "details": "Registered with phone",
+      "timestamp": "2026-05-05T10:30:01.073Z"
+    }
+  ],
+  "websiteSettings": {
+    "allowRegistrations": true,
+    "maintenanceMode": false
+  }
+}

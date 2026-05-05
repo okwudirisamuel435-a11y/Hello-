@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Deposit - Earnify</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #fdf4ff 100%);
+      min-height: 100vh;
+      color: #1f2937;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 32px;
+      background: #4f46e5;
+      color: white;
+      box-shadow: 0 14px 40px rgba(79, 70, 229, 0.18);
+    }
+
+    .navbar h1 {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    .navbar a:hover {
+      opacity: 0.85;
+    }
+
+    .page-shell {
+      max-width: 980px;
+      margin: 28px auto 42px;
+      padding: 0 24px;
+    }
+
+    .hero-card {
+      background: white;
+      border-radius: 28px;
+      padding: 34px;
+      box-shadow: 0 24px 64px rgba(15, 23, 42, 0.09);
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      margin-bottom: 28px;
+    }
+
+    .hero-card h2 {
+      font-size: 2rem;
+      color: #111827;
+      margin-bottom: 12px;
+    }
+
+    .hero-card p {
+      color: #4b5563;
+      line-height: 1.8;
+      margin-bottom: 22px;
+    }
+
+    .balance-panel {
+      background: linear-gradient(135deg, #c7d2fe 0%, #e0e7ff 100%);
+      border-radius: 24px;
+      padding: 26px;
+      display: grid;
+      gap: 18px;
+      justify-items: start;
+    }
+
+    .balance-panel strong {
+      display: block;
+      font-size: 0.95rem;
+      color: #4b5563;
+      margin-bottom: 8px;
+    }
+
+    .balance-amount {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #3730a3;
+      letter-spacing: -0.04em;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      box-shadow: 0 22px 50px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 28px 30px;
+      background: linear-gradient(135deg, #7c3aed 0%, #4338ca 100%);
+      color: white;
+    }
+
+    .card-header h3 {
+      margin: 0;
+      font-size: 1.55rem;
+    }
+
+    .card-body {
+      padding: 32px 30px 34px;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: 2px solid #e5e7eb;
+      background: #f8fafc;
+      font-size: 1rem;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .form-group input:focus {
+      border-color: #6366f1;
+      box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.12);
+      outline: none;
+      background: white;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      border-radius: 16px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-primary {
+      padding: 0 28px;
+      color: white;
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(79, 70, 229, 0.24);
+    }
+
+    .btn-secondary {
+      padding: 0 28px;
+      color: #4f46e5;
+      background: #eef2ff;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-1px);
+      background: #e0e7ff;
+    }
+
+    .alert-box {
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 22px;
+      display: none;
+      font-weight: 600;
+    }
+
+    .alert-box.success {
+      background: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .alert-box.error {
+      background: #fee2e2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+
+    .history-card {
+      margin-top: 24px;
+    }
+
+    .history-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      color: #111827;
+    }
+
+    .history-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .history-item {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .history-item span {
+      color: #475569;
+      font-size: 0.95rem;
+    }
+
+    .history-item strong {
+      color: #111827;
+      font-size: 1rem;
+    }
+
+    .footer-note {
+      margin-top: 14px;
+      color: #6b7280;
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .navbar {
+        flex-direction: column;
+        gap: 14px;
+        text-align: center;
+      }
+
+      .page-shell {
+        margin: 18px auto 30px;
+      }
+
+      .card-header,
+      .card-body {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <h1>Earnify Deposit</h1>
+    <a href="dashboard.html">Back to Dashboard</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero-card">
+      <div>
+        <h2>Top up your wallet</h2>
+        <p>Deposit instantly and keep your Earnify balance ready for transfers, bill payments, or withdrawals.</p>
+        <div class="balance-panel">
+          <strong>Available balance</strong>
+          <div id="balanceAmount" class="balance-amount">₦0.00</div>
+          <div class="footer-note">Your balance updates immediately after a successful deposit.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">
+          <h3>Make a deposit</h3>
+        </div>
+        <div class="card-body">
+          <div id="alertBox" class="alert-box"></div>
+
+          <div class="form-group">
+            <label for="amount">Deposit Amount</label>
+            <input id="amount" type="number" min="1" placeholder="Enter amount in USD" required>
+          </div>
+
+          <div class="button-group">
+            <button class="btn btn-primary" onclick="deposit(event)">Deposit Now</button>
+          </div>
+
+          <div class="footer-note">Minimum deposit is ₦100. Deposits are stored in your local Earnify wallet.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="history-card card">
+      <div class="card-header">
+        <h3>Recent deposits</h3>
+      </div>
+      <div class="card-body">
+        <h4>Deposit history</h4>
+        <ul id="historyList" class="history-list"></ul>
+        <p id="emptyHistory" class="footer-note">No deposits yet. Make your first top-up to see it here.</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function initDepositPage() {
+      if (!localStorage.getItem('user')) {
+        window.location = 'login.html';
+        return;
+      }
+      renderBalance();
+      renderHistory();
+    }
+
+    function renderBalance() {
+      let balance = Number(localStorage.getItem('balance') || 0);
+      let display = document.getElementById('balanceAmount');
+      display.textContent = '₦' + balance.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getHistory() {
+      let user = localStorage.getItem('user');
+      let raw = localStorage.getItem(user + '_depositHistory');
+      return raw ? JSON.parse(raw) : [];
+    }
+
+    function saveHistory(items) {
+      let user = localStorage.getItem('user');
+      localStorage.setItem(user + '_depositHistory', JSON.stringify(items));
+    }
+
+    function renderHistory() {
+      let history = getHistory();
+      let list = document.getElementById('historyList');
+      let emptyMsg = document.getElementById('emptyHistory');
+
+      list.innerHTML = '';
+      if (!history.length) {
+        emptyMsg.style.display = 'block';
+        return;
+      }
+
+      emptyMsg.style.display = 'none';
+      history.slice().reverse().forEach(entry => {
+        let item = document.createElement('li');
+        item.className = 'history-item';
+        item.innerHTML = `<div>
+            <strong>₦${entry.amount.toLocaleString('en-NG', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong>
+            <span>${entry.date}</span>
+          </div>
+          <span>${entry.status}</span>`;
+        list.appendChild(item);
+      });
+    }
+
+    function showAlert(message, type) {
+      let box = document.getElementById('alertBox');
+      box.textContent = message;
+      box.className = `alert-box ${type}`;
+      box.style.display = 'block';
+      setTimeout(() => {
+        box.style.display = 'none';
+      }, 4200);
+    }
+
+    function prefillAmount(value) {
+      document.getElementById('amount').value = value;
+    }
+
+    function handleDeposit() {
+      let amountEl = document.getElementById('amount');
+      let amount = Number(amountEl.value);
+      if (!amount || amount < 100) {
+        showAlert('Enter a valid deposit amount between ₦100 and ₦1,000,000.', 'error');
+        return;
+      }
+      if (amount > 1000000) {
+        showAlert('Maximum deposit is ₦1,000,000. Please enter a smaller amount.', 'error');
+        return;
+      }
+
+      let accountDetails = 'Deposit to:\n\nAccount name: Samuel Onyedikachukwu Okwudiri\nBank: Access Bank\nAccount number: 1940685836\n\nOnce deposited, return to Earnify to confirm your top-up.';
+      if (!confirm(accountDetails)) {
+        showAlert('Deposit confirmed. Use the displayed account details to complete the transfer.', 'error');
+        return;
+      }
+
+      let currentBalance = Number(localStorage.getItem('balance') || 0);
+      let newBalance = currentBalance + amount;
+      localStorage.setItem('balance', newBalance);
+
+      let history = getHistory();
+      history.push({
+        amount: amount,
+        date: new Date().toLocaleString('en-NG', { hour12: false }),
+        status: 'payment completed'
+      });
+      saveHistory(history);
+
+      renderBalance();
+      renderHistory();
+      amountEl.value = '';
+      showAlert('please wait for payment to be confirmed.', 'success');
+    }
+
+    window.addEventListener('load', initDepositPage);
+  </script>
+</body>
+</html>
